@@ -9,6 +9,15 @@ const TICKER_ITEMS = [
   "Ideas into impact",
 ];
 
+function BrandMark() {
+  return (
+    <svg className="brand-logo" viewBox="0 0 100 44" aria-hidden="true" focusable="false">
+      <path d="M26 29 A28 28 0 0 1 74 29" fill="none" stroke="#ffb43c" strokeWidth="2.4" />
+      <path d="M4 35 Q50 25 96 35 Q50 29 4 35Z" fill="#f4dfbc" />
+    </svg>
+  );
+}
+
 function resolveRoute() {
   if (window.location.hash === "#/admin") {
     window.location.replace("/admin");
@@ -167,6 +176,10 @@ export default function App() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
+      if (heroRef.current) {
+        const progress = Math.min(1, Math.max(0, y / (heroRef.current.offsetHeight * 0.7 || 1)));
+        heroRef.current.style.setProperty("--sun-progress", String(progress));
+      }
       revealVisibleOrPassed();
 
       if (!supportsScrollTimeline) {
@@ -233,7 +246,7 @@ export default function App() {
             aria-label="Ai-Rise home"
             onClick={(e) => navigateHome("#home", e)}
           >
-            <img className="brand-logo" src="/ai-rise-logo.png" alt="" />
+            <BrandMark />
             <span>
               Ai-<em>Rise</em>
             </span>
@@ -297,17 +310,35 @@ export default function App() {
           <div className="sunrise-stage" aria-hidden="true">
             <div className="sunrise-parallax" ref={parallaxRef}>
               <div className="solar-sky" />
-              <div className="solar-rays" />
-              <div className="solar-corona" />
-              <div className="rising-logo-wrap">
-                <img className="rising-logo" src="/ai-rise-logo.png" alt="" />
-              </div>
-              <div className="solar-embers">
-                <i className="ember e1" />
-                <i className="ember e2" />
-                <i className="ember e3" />
-                <i className="ember e4" />
-                <i className="ember e5" />
+              <div className="hero-sunrise">
+                <svg viewBox="0 0 800 360" role="presentation" focusable="false">
+                  <defs>
+                    <clipPath id="hero-horizon-clip">
+                      <path d="M0 0H800V270 Q400 218 0 270Z" />
+                    </clipPath>
+                    <radialGradient id="hero-sun-fill" cx="50%" cy="85%" r="70%">
+                      <stop offset="0%" stopColor="#ffad36" stopOpacity=".32" />
+                      <stop offset="65%" stopColor="#b65b12" stopOpacity=".12" />
+                      <stop offset="100%" stopColor="#ff9b20" stopOpacity=".04" />
+                    </radialGradient>
+                    <linearGradient id="hero-sun-edge" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stopColor="#fff4cf" />
+                      <stop offset="55%" stopColor="#ffbf48" />
+                      <stop offset="100%" stopColor="#e87814" />
+                    </linearGradient>
+                    <filter id="hero-edge-glow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="5" />
+                    </filter>
+                  </defs>
+                  <g clipPath="url(#hero-horizon-clip)">
+                    <g className="hero-sun-disc">
+                      <circle cx="400" cy="216" r="112" fill="url(#hero-sun-fill)" />
+                      <circle cx="400" cy="216" r="112" fill="none" stroke="#ff8a13" strokeWidth="6" opacity=".65" filter="url(#hero-edge-glow)" />
+                      <circle cx="400" cy="216" r="112" fill="none" stroke="url(#hero-sun-edge)" strokeWidth="2.5" />
+                    </g>
+                  </g>
+                  <path d="M35 266 Q400 220 765 266 Q400 228 35 266Z" fill="#f7dcab" opacity=".8" />
+                </svg>
               </div>
             </div>
           </div>
@@ -764,7 +795,7 @@ export default function App() {
             href="#home"
             onClick={(e) => navigateHome("#home", e)}
           >
-            <img className="brand-logo" src="/ai-rise-logo.png" alt="" />
+            <BrandMark />
             <span>
               Ai-<em>Rise</em>
             </span>
